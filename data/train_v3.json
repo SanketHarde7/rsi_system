@@ -1,0 +1,30 @@
+[
+  {
+    "instruction": "Write a function solution(n, m) that returns all possible permutations of the numbers 1 to n, where each permutation is a list of length m, and each number can be used at most once in each permutation.",
+    "input": "[3, 2]",
+    "output": "import itertools\n\ndef solution(n, m):\n    return list(itertools.permutations(range(1, n + 1), m))",
+    "pass_rate": 0.0,
+    "score": 7
+  },
+  {
+    "instruction": "Write a function solution(matrix) that takes a 2D list of integers as input and returns the longest increasing subsequence in the matrix, where each element in the subsequence must be from a different row and column, and the subsequence must be in the top-left to bottom-right diagonal direction",
+    "input": "[[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "output": "def solution(matrix):\n    rows, cols = len(matrix), len(matrix[0])\n    memo = {}\n\n    def dfs(row, col, prev_val):\n        if (row, col) in memo:\n            return memo[(row, col)]\n\n        max_len = 1\n        for dr, dc in [(1, 1), (1, -1)]:\n            nr, nc = row + dr, col + dc\n            if 0 <= nr < rows and 0 <= nc < cols and matrix[nr][nc] > prev_val:\n                max_len = max(max_len, 1 + dfs(nr, nc, matrix[nr][nc]))\n\n        memo[(row, col)] = max_len\n        return max_len\n\n    max_len = 0\n    for i in range(rows):\n        for j in range(cols):\n            max_len = max(max_len, dfs(i, j, float('-inf')))\n\n    return max_len",
+    "pass_rate": 0.0,
+    "score": 4
+  },
+  {
+    "instruction": "Write a function solution(nums) that returns the longest subsequence of a list of integers such that the absolute difference between any two elements is less than or equal to 1.",
+    "input": "[1, 2, 3, 4, 5]",
+    "output": "def solution(nums):\n    if not nums:\n        return []\n    \n    nums.sort()\n    longest_subsequence = []\n    current_subsequence = [nums[0]]\n    \n    for i in range(1, len(nums)):\n        if abs(nums[i] - current_subsequence[-1]) <= 1:\n            current_subsequence.append(nums[i])\n        else:\n            if len(current_subsequence) > len(longest_subsequence):\n                longest_subsequence = current_subsequence\n            current_subsequence = [nums[i]]\n    \n    if len(current_subsequence) > len(longest_subsequence):\n        longest_subsequence = current_subsequence\n    \n    return longest_subsequence",
+    "pass_rate": 0.0,
+    "score": 7
+  },
+  {
+    "instruction": "Write a function solution(n, k) that returns the kth smallest number in the sorted list of all numbers that can be formed by concatenating two numbers from 1 to n, where each number can only be used once, and the concatenation is done in a way that the first number is to the left of the second number.",
+    "input": "[5, 7]",
+    "output": "def solution(n, k):\n    numbers = [str(i) for i in range(1, n + 1)]\n    result = []\n    for i in range(len(numbers)):\n        for j in range(len(numbers)):\n            if i != j:\n                result.append(int(numbers[i] + numbers[j]))\n    return sorted(result)[k - 1]",
+    "pass_rate": 0.0,
+    "score": 4
+  }
+]

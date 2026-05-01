@@ -1,0 +1,37 @@
+[
+  {
+    "instruction": "Write a function solution(d, target) that returns the number of possible subsets in dictionary d that sum up to target, where d is a dictionary where keys are strings and values are lists of integers",
+    "input": "{'a': [1, 2, 3], 'b': [4, 5, 6]}",
+    "output": "def solution(d, target):\n    def dfs(index, current_sum):\n        if current_sum == target:\n            return 1\n        if current_sum > target or index == len(d):\n            return 0\n        count = 0\n        for num in d[list(d.keys())[index]]:\n            count += dfs(index + 1, current_sum + num)\n        count += dfs(index + 1, current_sum)\n        return count\n\n    return dfs(0, 0)",
+    "pass_rate": 0.0,
+    "score": 4
+  },
+  {
+    "instruction": "Write a function solution(nums) that returns the length of the longest subsequence in the list where every element is less than or equal to the next element and the sum of all elements is less than or equal to the target sum, which is the average of all elements in the list multiplied by the length of the list divided by 2",
+    "input": "[3, 1, 4, 1, 5, 9]",
+    "output": "def solution(nums):\n    target_sum = sum(nums) * len(nums) / 2\n    n = len(nums)\n    max_length = 0\n\n    for mask in range(1 << n):\n        subsequence = [nums[i] for i in range(n) if (mask & (1 << i))]\n        if subsequence == sorted(subsequence) and sum(subsequence) <= target_sum:\n            max_length = max(max_length, len(subsequence))\n\n    return max_length",
+    "pass_rate": 0.0,
+    "score": 7
+  },
+  {
+    "instruction": "Write a function solution(nums) that returns the minimum length of a subarray such that there exists two distinct pairs of elements in the subarray that have the same sum",
+    "input": "[1, 2, 3, 4, 5]",
+    "output": "def solution(nums):\n    def check_subarray(nums, length):\n        for i in range(len(nums) - length + 1):\n            subarray = nums[i:i + length]\n            pairs = {}\n            for j in range(len(subarray)):\n                for k in range(j + 1, len(subarray)):\n                    pair_sum = subarray[j] + subarray[k]\n                    if pair_sum in pairs:\n                        return True\n                    pairs[pair_sum] = 1\n        return False\n\n    for length in range(4, len(nums) + 1):\n        if check_subarray(nums, length):\n            return length\n    return -1",
+    "pass_rate": 0.3333333333333333,
+    "score": 7
+  },
+  {
+    "instruction": "Write a function solution(prices, fees) that returns the maximum possible profit from buying and selling stocks with given prices and fees, where prices is a list of integers representing the stock prices on each day and fees is a list of integers representing the fees for buying and selling on each day",
+    "input": "[[1, 3, 2, 8, 4, 9], [1, 2, 1, 1, 1, 1]]",
+    "output": "def solution(prices, fees):\n    if not prices:\n        return 0\n\n    buy, sell = -prices[0], 0\n    for i in range(1, len(prices)):\n        buy = max(buy, sell - prices[i] - fees[i])\n        sell = max(sell, buy + prices[i] - fees[i])\n\n    return sell",
+    "pass_rate": 0.0,
+    "score": 3
+  },
+  {
+    "instruction": "Write a function solution(matrix) that takes a 2D list of integers and returns the longest increasing subsequence in a spiral pattern from the outermost layer to the innermost layer",
+    "input": "[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]",
+    "output": "def solution(matrix):\n    def spiral_order(matrix):\n        result = []\n        while matrix:\n            result += matrix.pop(0)\n            if matrix and matrix[0]:\n                for row in matrix:\n                    result.append(row.pop())\n            if matrix:\n                result += matrix.pop()[::-1]\n            if matrix and matrix[0]:\n                for row in matrix[::-1]:\n                    result.append(row.pop(0))\n        return result\n\n    spiral = spiral_order(matrix)\n    longest_subsequence = []\n    current_subsequence = [spiral[0]]\n\n    for i in range(1, len(spiral)):\n        if spiral[i] > current_subsequence[-1]:\n            current_subsequence.append(spiral[i])\n        else:\n            if len(current_subsequence) > len(longest_subsequence):\n                longest_subsequence = current_subsequence\n            current_subsequence = [spiral[i]]\n\n    if len(current_subsequence) > len(longest_subsequence):\n        longest_subsequence = current_subsequence\n\n    return longest_subsequence",
+    "pass_rate": 0.0,
+    "score": 7
+  }
+]

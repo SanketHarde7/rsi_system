@@ -1,0 +1,9 @@
+[
+  {
+    "instruction": "Write a function solution(n, edges) that returns the minimum number of colors needed to color a graph such that no two adjacent nodes have the same color, where n is the number of nodes and edges is a list of edges in the graph",
+    "input": "[4, [[0, 1], [0, 2], [1, 3], [2, 3]]]",
+    "output": "def solution(n, edges):\n    graph = [[] for _ in range(n)]\n    for u, v in edges:\n        graph[u].append(v)\n        graph[v].append(u)\n\n    colors = [0] * n\n\n    def is_safe(node, color):\n        for neighbor in graph[node]:\n            if colors[neighbor] == color:\n                return False\n        return True\n\n    def solve(node):\n        if node == n:\n            return True\n        for color in range(1, n + 1):\n            if is_safe(node, color):\n                colors[node] = color\n                if solve(node + 1):\n                    return True\n                colors[node] = 0\n        return False\n\n    solve(0)\n    return max(colors)",
+    "pass_rate": 0.0,
+    "score": 4
+  }
+]
